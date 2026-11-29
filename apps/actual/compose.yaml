@@ -1,0 +1,19 @@
+services:
+  actual_server:
+    image: docker.io/actualbudget/actual-server:latest
+    restart: unless-stopped
+    volumes:
+      - ${APPDATA_DIR}/actual/data:/data
+    env_file:
+      - .env
+    healthcheck:
+      test: ['CMD-SHELL', 'node scripts/health-check.js']
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    labels:
+      caddy: actual.txntxn.xyz
+      caddy.reverse_proxy: "{{upstreams 5006}}"
+    networks:
+      - proxy

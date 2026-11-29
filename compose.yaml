@@ -1,0 +1,14 @@
+name: lab
+
+x-require-appdata-dir: ${APPDATA_DIR:?Set APPDATA_DIR}
+
+include:
+  - apps/caddy/compose.yaml
+  - apps/actual/compose.yaml
+  - apps/backrest/compose.yaml
+  - apps/immich/compose.yaml
+  - apps/ttrss/compose.yaml
+
+networks:
+  proxy:
+    name: proxy

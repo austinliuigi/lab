@@ -1,0 +1,3 @@
+creation_rules:
+  - path_regex: apps/.*/\.env$
+    age: age1xkjqrhs72l5u39x80cw0x0rjwj02faqdmksyanrmt0lmpz23dgaq6m8vd5

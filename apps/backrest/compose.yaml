@@ -1,0 +1,24 @@
+services:
+  backrest:
+    image: garethgeorge/backrest:latest
+    restart: unless-stopped
+    volumes:
+      - ${APPDATA_DIR}/backrest/data:/data
+      - ${APPDATA_DIR}/backrest/config:/config
+      - ${APPDATA_DIR}/backrest/cache:/cache
+      - ${APPDATA_DIR}/backrest/tmp:/tmp
+      # - ${APPDATA_DIR}/backrest/rclone_config:/root/.config/rclone # Mount for rclone config (needed when using rclone remotes)
+      # - /path/to/local/repos:/repos Mount local repos (optional for remote storage)
+
+      # Mount local paths to backup
+      - ${HOME}/documents:/backup/documents
+      - ${HOME}/notebook:/backup/notebook
+      - ${HOME}/todo:/backup/todo
+      - ${APPDATA_DIR}:/backup/lab_appdata
+    env_file:
+      - .env
+    labels:
+      caddy: backrest.txntxn.xyz
+      caddy.reverse_proxy: "{{upstreams 9898}}"
+    networks:
+      - proxy
